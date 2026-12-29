@@ -37,11 +37,11 @@ typedef struct {
 
 Stack* stack_init(int size);
 
-void stack_push(Stack *s, Element *element);
+void stack_push(Stack *s, const Element *element);
 
 Element* stack_pop(Stack *s);
 
-Element* stack_peek(const Stack *s);
+const Element* stack_peek(const Stack *s);
 
 int stack_isEmpty(const Stack *s);
 
@@ -51,6 +51,8 @@ int stack_size(const Stack *s);
 
 void stack_display(const Stack *s);
 
-void free_stack(Stack *s);
+void stack_clear(Stack *s);
+
+void free_stack(Stack **s);
 
 # endif
