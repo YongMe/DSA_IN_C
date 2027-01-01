@@ -97,10 +97,12 @@ int main(void){
     
 
     while(!stack_isEmpty(stack)){
+        printf("Stack size: %d\n", stack_size(stack));
         Element *popped_element = stack_pop(stack);
         printf("Popped element: \n");
         element_display(popped_element);
         element_free(&popped_element);
+        stack_clear(stack);
     }
     if(stack_isEmpty(stack)){
         printf("Stack is empty\n");
