@@ -303,8 +303,23 @@ int stack_size(const Stack *stack){
     return stack -> top + 1;
 }
 
-void element_display(Element *e){
-    null_check(e, );
+/**
+
+@brief Displays the type and value of a single element.
+@param e Pointer to the element that needs to be displayed.
+@return void
+@logic
+- Checks whether the element pointer is NULL.
+- Uses a switch statement to identify the data type of the element.
+- Prints the type and the corresponding value.
+- Prints an error message if the type is not recognised.
+
+@note
+- This function only reads the element. It does not modify or free it.
+- It is safe to use on popped, peeked and internal stack elements. */
+
+Element* element_display(Element *e){
+    null_check(e, NULL);
 
     DataTypes d = e -> type;
     switch(d){
@@ -314,7 +329,7 @@ void element_display(Element *e){
         case TYPE_FLOAT:
             printf("Type: Float, Value: %f\n", e -> value.f);
             break;
-        case TYPE_STRING:
+            case TYPE_STRING:
             printf("Type: String, Value: %s\n", e -> value.s);
             break;
         case TYPE_BOOLEAN:
@@ -325,9 +340,36 @@ void element_display(Element *e){
             break;
         default:
             fprintf(stderr, "Error: Invalid input\n");
+
     }
+    return e;
 }
 
+/**
+
+@brief Displays the type and value of a single element.
+@param e Pointer to the element that needs to be displayed.
+@return void
+@logic
+- Checks whether the element pointer is NULL.
+- Uses a switch statement to identify the data type of the element.
+- Prints the type and the corresponding value.
+- Prints an error message if the type is not recognised.
+
+@note
+- This function only reads the element. It does not modify or free it.
+- It is safe to use on popped, peeked and internal stack elements. */
+
+
+void element_free(Element **e){
+    if(e == NULL || *e == NULL)
+        return;
+    
+    if((**e).type == TYPE_STRING)
+        free((**e).value.s);
+    free(*e);
+    *e = NULL;
+}
 
 /**
 

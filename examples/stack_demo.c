@@ -94,28 +94,21 @@ int main(void){
         printf("Stack is full\n");
     else
         printf("Stack is not full\n");
-
-    element_display(stack_pop(stack));
-    if (stack_isFull(stack))
-        printf("Stack is full\n");
-    else
-        printf("Stack is not full\n");
-
-    if (stack_isEmpty(stack))
-        printf("Stack is empty\n");
-    else
-        printf("stack is not empty\n");
-    printf("Popped element:\n");
-    element_display(stack_pop(stack));
-    element_display(stack_pop(stack));
-    element_display(stack_pop(stack));
-    element_display(stack_pop(stack));
-    stack_display(stack);
     
-    if (stack_isEmpty(stack))
+
+    while(!stack_isEmpty(stack)){
+        Element *popped_element = stack_pop(stack);
+        printf("Popped element: \n");
+        element_display(popped_element);
+        element_free(&popped_element);
+    }
+    if(stack_isEmpty(stack)){
         printf("Stack is empty\n");
-    else
-        printf("stack is not empty\n");
+
+    }
+    else{
+        printf("Stack is not empty\n");
+    }
 
     stack_free(&stack);
 

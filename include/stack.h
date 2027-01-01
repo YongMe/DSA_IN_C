@@ -55,6 +55,8 @@ void stack_clear(Stack *s);
 
 void stack_free(Stack **s);
 
-void element_display(Element *e);
+Element* element_display(Element *e);
+
+void element_free(Element **e);
 
 # endif
