@@ -4,11 +4,11 @@
 # include <stdio.h>
 # include <string.h>
 
-# define malloc_check(x, ret) do { \ 
-    if(x == NULL){ \
-        fprintf(stderr, "Error: Memory allocation failed!!\n"); \
-        return ret; \
-    } \
+# define malloc_check(x, ret) do {\ 
+    if(x == NULL){\
+        fprintf(stderr, "Error: Memory allocation failed!!\n");\
+        return ret;\
+    }\
 }while(0)
 
 # define null_check(x, ret) do { \
@@ -303,6 +303,32 @@ int stack_size(const Stack *stack){
     return stack -> top + 1;
 }
 
+void element_display(Element *e){
+    null_check(e, );
+
+    DataTypes d = e -> type;
+    switch(d){
+        case TYPE_INT:
+            printf("Type: Integer, Value: %d\n", e -> value.i);
+            break;
+        case TYPE_FLOAT:
+            printf("Type: Float, Value: %f\n", e -> value.f);
+            break;
+        case TYPE_STRING:
+            printf("Type: String, Value: %s\n", e -> value.s);
+            break;
+        case TYPE_BOOLEAN:
+            printf("Type: Boolean, Value: %s\n", (e -> value.b != 0)? "true" : "false");
+            break;
+        case TYPE_CHAR:
+            printf("Type: Character, Value: %c\n", e -> value.c);
+            break;
+        default:
+            fprintf(stderr, "Error: Invalid input\n");
+    }
+}
+
+
 /**
 
 @brief Displays all elements currently present in the stack.
@@ -325,27 +351,7 @@ void stack_display(const Stack *stack){
 
     printf("Elements in the stack: (top to bottom)\n\n");
     for(int i = stack -> top; i >= 0; i--){
-        DataTypes d = stack -> elements[i].type;
-        switch(d){
-        case TYPE_INT:
-            printf("Type: Integer, Value: %d\n", stack -> elements[i].value.i);
-            break;
-        case TYPE_FLOAT:
-            printf("Type: Float, Value: %f\n", stack -> elements[i].value.f);
-            break;
-        case TYPE_STRING:
-            printf("Type: String, Value: %s\n", stack -> elements[i].value.s);
-            break;
-        case TYPE_BOOLEAN:
-            printf("Type: Boolean, Value: %s\n", (stack -> elements[i].value.b != 0)? "true" : "false");
-            break;
-        case TYPE_CHAR:
-            printf("Type: Character, Value: %c\n", stack -> elements[i].value.c);
-            break;
-        default:
-            fprintf(stderr, "Error: Invalid input\n");
-            return;
-        }
+        element_display(&stack -> elements[i]);
     }
 }
 

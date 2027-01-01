@@ -53,6 +53,8 @@ void stack_display(const Stack *s);
 
 void stack_clear(Stack *s);
 
-void free_stack(Stack **s);
+void stack_free(Stack **s);
+
+void element_display(Element *e);
 
 # endif
