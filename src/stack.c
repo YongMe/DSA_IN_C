@@ -298,7 +298,7 @@ const Element* stack_peek(const Stack *stack){
 
 int stack_size(const Stack *stack){
 
-    null_check(stack, -1);
+    null_check(stack, 0);
 
     return stack -> top + 1;
 }
@@ -318,8 +318,8 @@ int stack_size(const Stack *stack){
 - This function only reads the element. It does not modify or free it.
 - It is safe to use on popped, peeked and internal stack elements. */
 
-Element* element_display(Element *e){
-    null_check(e, NULL);
+void element_display(const Element *e){
+    null_check(e, );
 
     DataTypes d = e -> type;
     switch(d){
@@ -342,7 +342,7 @@ Element* element_display(Element *e){
             fprintf(stderr, "Error: Invalid input\n");
 
     }
-    return e;
+    
 }
 
 /**
