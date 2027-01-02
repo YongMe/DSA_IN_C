@@ -246,8 +246,43 @@ Element* queue_dequeue_rear(Queue *queue){
     return copy;
 
 } 
-  
-  
+ 
+
+const Element* queue_peek_front(const Queue *queue){
+    null_check(queue, NULL);
+
+    if(queue_isEmpty(queue)){
+        fprintf(stderr, "Error: No elements in the queue!!!");
+        return NULL;
+    }
+
+    return &queue -> elements[queue -> front];
+}
+
+const Element* queue_peek_rear(const Queue *queue){
+    null_check(queue, NULL);
+
+    if(queue_isEmpty(queue)){
+        fprintf(stderr, "Error: No elements in the queue!!");
+        return NULL;
+    }
+
+    return &queue -> elements[queue -> rear];
+}
+
+
+bool queue_isEmpty(const Queue *queue){
+    null_check(queue, true);
+
+    if(queue -> rear == -1 || queue -> front == -1)
+        return true;
+
+    if(queue -> rear < queue -> front)
+        return true;
+
+
+    return false;
+}
   
   
 
