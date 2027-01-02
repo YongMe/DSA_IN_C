@@ -1,12 +1,12 @@
 /*
  *init sets up an empty stack.
-push adds an item on top.
-pop removes the top item and returns it.
-peek (or top) reads the top item without removing it.
-isEmpty checks whether there's nothing to pop.
-isFull checks whether there's no space left (for array-based stacks).
-size tells how many items are in it.
-display prints the items, usually from top to bottom.
+- push adds an item on top.
+- pop removes the top item and returns it.
+- peek (or top) reads the top item without removing it.
+- isEmpty checks whether there's nothing to pop.
+- isFull checks whether there's no space left (for array-based stacks).
+- size tells how many items are in it.
+- display prints the items, usually from top to bottom.
  *
  * */
 

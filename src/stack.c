@@ -193,12 +193,12 @@ Element* stack_pop(Stack *stack){
         }
 
         strcpy(copy -> value.s, stack -> elements[stack -> top].value.s);
+        free(stack -> elements[stack -> top].value.s);
+        stack -> elements[stack -> top].value.s = NULL;
     }
     else
         copy -> value = stack -> elements[stack -> top].value;
 
-    if(stack -> elements[stack -> top].type == TYPE_STRING)
-        free(stack -> elements[stack -> top].value.s);
 
     stack -> top--;
     return copy;
